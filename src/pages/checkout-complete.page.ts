@@ -15,8 +15,8 @@ export class CheckoutCompletePage {
         this.basketCount = page.getByTestId('shopping-cart-badge');
         this.completeHeader = page.getByTestId('complete-header');
         this.completeText = page.getByTestId('complete-text');
-        this.backHomeButton = page.getByTestId('back-to-products');
-        this.generatePdfButton = page.getByRole('button', {name: 'Generate PDF order'});
+        this.backHomeButton = page.getByRole('button', { name: 'back-to-products' });
+        this.generatePdfButton = page.getByRole('button', { name: 'Generate PDF order' });
     }
 
     async downloadReceipt(): Promise<Download> {
