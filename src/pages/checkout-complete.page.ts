@@ -1,13 +1,14 @@
 import {Download, type Locator, type Page} from '@playwright/test';
 
 export class CheckoutCompletePage {
+    private page: Page;
+
     readonly title: Locator;
     readonly basketCount: Locator;
     readonly completeHeader: Locator;
     readonly completeText: Locator;
     readonly backHomeButton: Locator;
     private generatePdfButton: Locator;
-    private page: Page;
 
     constructor(page: Page) {
         this.page = page;
