@@ -12,10 +12,10 @@ export class LoginPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.usernameInput = page.getByTestId('username');
-        this.passwordInput = page.getByTestId('password');
-        this.errorMessage = page.getByTestId('error');
-        this.loginButton = page.getByTestId('login-button');
+        this.usernameInput = page.getByRole('textbox', { name: 'username' } );
+        this.passwordInput = page.getByRole('textbox', { name: 'password' } );
+        this.errorMessage = page.getByRole('alert');
+        this.loginButton = page.getByRole('button', { name: 'login' } );
     }
 
     async goto(): Promise<void> {

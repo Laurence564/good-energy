@@ -15,12 +15,12 @@ export class CheckoutInformationPage {
     constructor(page: Page) {
         this.page = page;
         this.title = page.getByTestId('title');
-        this.firstName = page.getByTestId('firstName');
-        this.lastName = page.getByTestId('lastName');
-        this.postalCode = page.getByTestId('postalCode');
-        this.continueButton = page.getByTestId('continue');
-        this.cancelButton = page.getByTestId('cancel');
-        this.errorMessage = page.getByTestId('error');
+        this.firstName = page.getByRole('textbox', { name: 'First Name'});
+        this.lastName = page.getByRole('textbox', { name: 'Last Name'});
+        this.postalCode = page.getByRole('textbox', { name: 'Postal Code'});
+        this.continueButton = page.getByRole('button', { name: 'continue' });
+        this.cancelButton = page.getByRole('button', { name:'cancel' });
+        this.errorMessage = page.getByRole('alert');
     }
 
     async enterFirstName(firstName: string): Promise<void> {
