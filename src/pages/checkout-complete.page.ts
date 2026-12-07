@@ -1,13 +1,14 @@
 import {Download, type Locator, type Page} from '@playwright/test';
 
 export class CheckoutCompletePage {
+    private page: Page;
+
     readonly title: Locator;
     readonly basketCount: Locator;
     readonly completeHeader: Locator;
     readonly completeText: Locator;
     readonly backHomeButton: Locator;
     private generatePdfButton: Locator;
-    private page: Page;
 
     constructor(page: Page) {
         this.page = page;
@@ -15,8 +16,8 @@ export class CheckoutCompletePage {
         this.basketCount = page.getByTestId('shopping-cart-badge');
         this.completeHeader = page.getByTestId('complete-header');
         this.completeText = page.getByTestId('complete-text');
-        this.backHomeButton = page.getByTestId('back-to-products');
-        this.generatePdfButton = page.getByRole('button', {name: 'Generate PDF order'});
+        this.backHomeButton = page.getByRole('button', { name: 'back-to-products' });
+        this.generatePdfButton = page.getByRole('button', { name: 'Generate PDF order' });
     }
 
     async downloadReceipt(): Promise<Download> {

@@ -26,8 +26,8 @@ export class CheckoutOverviewPage {
         this.subtotalLabel = page.getByTestId('subtotal-label');
         this.taxLabel = page.getByTestId('tax-label');
         this.totalLabel = page.getByTestId('total-label');
-        this.finishButton = page.getByTestId('finish');
-        this.cancelButton = page.getByTestId('cancel');
+        this.finishButton = page.getByRole('button', { name: 'finish' });
+        this.cancelButton = page.getByRole('button', { name: 'cancel' });
     }
 
     getCheckoutItemByName(productName: string): InventoryItem {

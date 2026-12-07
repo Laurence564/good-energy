@@ -16,8 +16,8 @@ export class CartPage {
         this.title = page.getByTestId('title');
         this.cartList = page.getByTestId('cart-list');
         this.cartItems = this.cartList.getByTestId('inventory-item');
-        this.checkoutButton = page.getByTestId('checkout');
-        this.continueShoppingButton = page.getByTestId('continue-shopping');
+        this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
+        this.continueShoppingButton = page.getByRole('button', { name: 'continue-shopping' });
     }
 
     getCartItemByName(productName: string): InventoryItem {
